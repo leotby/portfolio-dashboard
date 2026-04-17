@@ -1,0 +1,150 @@
+<!-- Main single-page UI: HTML shell that hosts all dashboard panels, inputs, and chart containers -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Allocation Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-left">
+      <h1 class="header-title">Portfolio Allocation Dashboard</h1>
+      <p class="header-subtitle">Multi-asset performance analytics · EUR base currency</p>
+    </div>
+    <div class="header-right">
+      <span class="badge">Data: Yahoo Finance · Live</span>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main class="layout">
+
+    <!-- ===== LEFT COLUMN: CONFIGURATION ===== -->
+    <aside class="panel config-panel">
+      <h2 class="panel-title">Portfolio Configuration</h2>
+
+      <!-- Period presets -->
+      <div class="period-presets" id="period-presets">
+        <button class="btn-preset" data-period="YTD">YTD</button>
+        <button class="btn-preset" data-period="1M">1M</button>
+        <button class="btn-preset" data-period="6M">6M</button>
+        <button class="btn-preset" data-period="1Y">1Y</button>
+        <button class="btn-preset" data-period="3Y">3Y</button>
+        <button class="btn-preset" data-period="5Y">5Y</button>
+      </div>
+
+      <!-- Date range -->
+      <div class="form-group">
+        <label class="form-label" for="start-date">Start Date</label>
+        <input class="form-input" type="date" id="start-date" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="end-date">End Date</label>
+        <input class="form-input" type="date" id="end-date" />
+      </div>
+
+      <!-- Asset input -->
+      <div class="form-group">
+        <label class="form-label">Add Asset</label>
+        <div class="add-asset-row">
+          <select class="form-input asset-select" id="asset-select">
+            <option value="" disabled selected>Loading assets…</option>
+          </select>
+          <button class="btn btn-ghost" id="btn-add-asset">+ Add</button>
+        </div>
+      </div>
+
+      <!-- Asset list -->
+      <div class="asset-list-header">
+        <span>Ticker</span>
+        <span>Weight</span>
+        <span></span>
+      </div>
+      <div id="asset-list" class="asset-list"></div>
+
+      <!-- Normalize button -->
+      <button class="btn btn-normalize" id="btn-normalize">Normalize Weights</button>
+
+      <!-- Weight total indicator -->
+      <div class="weight-total-row">
+        <span class="weight-total-label">Total Weight</span>
+        <span id="weight-total" class="weight-total-value">100%</span>
+      </div>
+
+      <!-- Action buttons -->
+      <button class="btn btn-primary" id="btn-refresh">
+        <span id="btn-refresh-text">Refresh Market Data</span>
+      </button>
+      <button class="btn btn-success" id="btn-analyze">
+        <span id="btn-analyze-text">Analyze Portfolio</span>
+      </button>
+
+      <!-- Status bar -->
+      <div id="status-bar" class="status-bar status-idle">No data loaded. Click Refresh Market Data.</div>
+    </aside>
+
+    <!-- ===== RIGHT COLUMN ===== -->
+    <section class="right-column">
+
+      <!-- Metrics row -->
+      <div class="metrics-row">
+        <div class="metric-card" id="card-total-return">
+          <span class="metric-label">Total Return</span>
+          <span class="metric-value neutral" id="val-total-return">—</span>
+        </div>
+        <div class="metric-card" id="card-ann-return">
+          <span class="metric-label">Ann. Return</span>
+          <span class="metric-value neutral" id="val-ann-return">—</span>
+        </div>
+        <div class="metric-card" id="card-volatility">
+          <span class="metric-label">Ann. Volatility</span>
+          <span class="metric-value neutral" id="val-volatility">—</span>
+        </div>
+        <div class="metric-card" id="card-sharpe">
+          <span class="metric-label">Sharpe Ratio</span>
+          <span class="metric-value neutral" id="val-sharpe">—</span>
+        </div>
+        <div class="metric-card" id="card-drawdown">
+          <span class="metric-label">Max Drawdown</span>
+          <span class="metric-value neutral" id="val-drawdown">—</span>
+        </div>
+      </div>
+
+      <!-- Chart panel -->
+      <div class="panel chart-panel">
+        <div class="chart-header">
+          <h2 class="panel-title">Cumulative Performance</h2>
+          <span class="chart-subtitle">EUR · Base 100</span>
+        </div>
+        <div class="benchmark-controls" id="benchmark-controls">
+          <span class="benchmark-label">Compare with:</span>
+          <label class="benchmark-option">
+            <input type="checkbox" value="ACWI" /> MSCI All Country World
+          </label>
+          <label class="benchmark-option">
+            <input type="checkbox" value="SPY" /> S&amp;P 500
+          </label>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="perf-chart"></canvas>
+          <div id="chart-placeholder" class="chart-placeholder">
+            Run an analysis to display the performance chart
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
